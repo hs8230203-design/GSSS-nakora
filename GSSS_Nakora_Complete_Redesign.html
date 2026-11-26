@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Government Senior Secondary School Nakora | Portal</title>
+<style>
+:root{--navy:#102b46;--blue:#176b98;--teal:#17a4a0;--bg:#f2f6fb;--white:#fff;--ink:#17283b;--muted:#66788b}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink)}button,input,select,textarea{font:inherit}button{cursor:pointer}
+#login{min-height:100vh;background:radial-gradient(circle at 15% 15%,#54c4c8 0,transparent 32%),radial-gradient(circle at 85% 85%,#f1bd72 0,transparent 28%),linear-gradient(135deg,#071b32,#123f61 55%,#167d86);display:grid;place-items:center;padding:24px;position:relative;overflow:hidden}
+#login:before{content:"";position:absolute;inset:0;background:linear-gradient(120deg,#ffffff0b,#ffffff16);pointer-events:none}
+.loginCard{position:relative;backdrop-filter:blur(12px);border:1px solid #ffffff80;box-shadow:0 30px 90px #03101e88;max-width:520px}
+.loginCard h1{letter-spacing:-.5px}
+.loginCard .crest{background:linear-gradient(135deg,#e6faff,#bde9e8);box-shadow:0 8px 25px #176b9830}
+.loginCard .btn.full:first-of-type{background:linear-gradient(90deg,#176b98,#17a4a0);box-shadow:0 8px 18px #176b9830}
+.roleBtns button{transition:.2s}.roleBtns button:hover{transform:translateY(-2px)}
+.loginCard{background:white;color:var(--ink);max-width:480px;width:100%;border-radius:24px;padding:30px;box-shadow:0 25px 70px #0005;text-align:center}
+.crest{width:90px;height:90px;border-radius:50%;display:grid;place-items:center;background:#e7f6fa;border:3px solid #1b779a;margin:auto;font-size:48px}
+.loginCard h1{font-size:25px;margin:14px 0 5px;color:var(--navy)}.loginCard p{color:var(--muted)}
+.roleBtns{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin:20px 0}.roleBtns button{border:1px solid #dbe5ef;background:#f5f8fc;border-radius:12px;padding:12px 4px;font-weight:700;color:var(--blue)}.roleBtns button.sel{background:var(--blue);color:white}
+input,select,textarea{width:100%;padding:12px;border:1px solid #d5e0eb;border-radius:10px;margin:7px 0;background:#fff}textarea{min-height:95px;resize:vertical}
+.btn{border:0;background:var(--blue);color:white;border-radius:10px;padding:11px 15px;font-weight:700}.btn.secondary{background:#e7eef5;color:var(--navy)}.btn.success{background:#16835f}.btn.danger{background:#bd4b50}.btn.full{width:100%;margin-top:8px}
+.hint{font-size:12px;background:#f1f7fb;padding:10px;border-radius:9px;margin-top:12px}
+#portal{display:none}.topbar{background:var(--navy);color:white;display:flex;align-items:center;justify-content:space-between;padding:15px 20px;gap:12px;flex-wrap:wrap}.brand{font-weight:800;font-size:18px}.userInfo{display:flex;align-items:center;gap:10px}.avatar{background:#dff4f5;color:#125a73;border-radius:50%;width:38px;height:38px;display:grid;place-items:center;font-weight:800}
+.shell{display:flex;min-height:calc(100vh - 68px)}.side{width:245px;background:white;border-right:1px solid #e3eaf1;padding:13px;overflow:auto}.side button{display:flex;gap:10px;align-items:center;width:100%;border:0;background:white;color:#334b61;padding:11px;border-radius:9px;text-align:left;margin:3px 0}.side button:hover,.side button.active{background:#e8f4fa;color:#12658c;font-weight:700}
+main{padding:22px;flex:1;min-width:0}.pageTitle{display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:16px}.pageTitle h2{margin:0;color:var(--navy)}.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:14px}.card{background:white;border:1px solid #e6edf3;border-radius:15px;padding:17px;box-shadow:0 4px 15px #193b5308;margin-bottom:14px}.stat{font-size:28px;font-weight:800;color:var(--blue)}.tile{cursor:pointer;transition:.15s}.tile:hover{transform:translateY(-2px);border-color:#83bdd4}.tile .emoji{font-size:30px}.tile h3{margin:9px 0 5px}.muted{color:var(--muted);font-size:13px}.row{display:flex;gap:8px;flex-wrap:wrap}.row>*{flex:1;min-width:130px}.notice{padding:12px;background:#fff8e7;border-left:4px solid #e5ad3a;border-radius:8px;margin:8px 0}.item{border-bottom:1px solid #edf1f5;padding:12px 0}.item:last-child{border:0}table{width:100%;border-collapse:collapse;overflow:auto}th,td{text-align:left;padding:10px;border-bottom:1px solid #e9eef3}th{background:#f4f8fb;color:#345}.tableWrap{overflow:auto}.pill{background:#e6f4f8;color:#17658a;border-radius:30px;padding:4px 9px;font-size:12px}.hide{display:none}.calendarGrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.calHead{text-align:center;font-weight:700;background:#e8f4fa;padding:8px;border-radius:7px}.calCell{min-height:75px;background:#fff;border:1px solid #e4edf4;border-radius:8px;padding:7px;overflow:hidden}.calCell.today{border:2px solid #17a4a0;background:#e9fbf8}.calCell small{display:block;font-size:10px;color:#176b98;margin-top:3px;overflow-wrap:anywhere}.calCell.empty{background:transparent;border:0}@media(max-width:500px){.calCell{min-height:52px;padding:4px}.calCell small{font-size:9px}}
+@media(max-width:760px){.shell{display:block}.side{width:100%;display:flex;overflow-x:auto;padding:8px}.side button{white-space:nowrap;width:auto}.side button span{display:none}main{padding:13px}.topbar{padding:12px}.brand{font-size:15px}.loginCard{padding:22px}}
+
+/* Completely redesigned welcome/login screen */
+#login.loginScreen{min-height:100vh;padding:0;display:grid;grid-template-columns:minmax(0,1.12fr) minmax(360px,.88fr);place-items:stretch;background:#eef5fb;color:#142b40;overflow:hidden}
+.welcomePanel{position:relative;isolation:isolate;overflow:hidden;min-height:100vh;padding:clamp(28px,5vw,70px);background:linear-gradient(115deg,#073b71d9,#146db7b5),url(https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1800&q=85) center/cover;color:white;display:flex;flex-direction:column;justify-content:space-between}
+.welcomePanel:before{content:"";position:absolute;z-index:-1;inset:0;background:linear-gradient(90deg,#073b71e8 0%,#1268a8b8 55%,#176fb388 100%)}
+.welcomeTop{display:flex;align-items:center;gap:14px;font-size:13px;letter-spacing:3px;font-weight:800}.schoolMark{width:48px;height:48px;border:1px solid #ffffff50;border-radius:15px;display:grid;place-items:center;background:#ffffff12;font-size:25px;backdrop-filter:blur(8px)}
+.welcomeContent{position:relative;max-width:720px;margin:auto 0;padding:50px 0}.eyebrow{font-size:12px;letter-spacing:4px;color:#d9efff;font-weight:800}.welcomeContent h1{font-size:clamp(40px,5.3vw,76px);line-height:1.04;letter-spacing:-2px;margin:22px 0 14px;font-weight:850}.welcomeContent h1 span{color:#ffffff;text-shadow:0 2px 20px #073b7180}.nakoraTag{display:inline-block;border:1px solid #d9efff88;color:#e7f5ff;letter-spacing:5px;font-size:13px;padding:9px 14px;border-radius:4px}.welcomeCopy{font-size:17px;line-height:1.7;max-width:430px;color:#d2e5ee;margin:24px 0 35px}.welcomeStats{display:flex;gap:35px}.welcomeStats div{display:flex;flex-direction:column;gap:4px}.welcomeStats b{font-size:23px}.welcomeStats small{font-size:11px;letter-spacing:2px;color:#b7d3df;text-transform:uppercase}.welcomeFooter{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:#d8eaff;font-size:11px;letter-spacing:2px}.welcomeFooter span{color:#ffffff}.decorCircle{position:absolute;border:1px solid #ffffff15;border-radius:50%;pointer-events:none}.circleOne{width:470px;height:470px;right:-180px;top:18%}.circleTwo{width:330px;height:330px;right:-110px;top:27%}
+.loginPanel{display:flex;align-items:center;justify-content:center;padding:35px 24px;background:linear-gradient(145deg,#f8fbff,#e8f2fb)}.loginPanelInner{width:100%;max-width:430px;background:#fff;border:1px solid #e8edf3;border-radius:25px;padding:clamp(24px,3vw,42px);box-shadow:0 22px 65px #15365312}.loginSmallMark{width:48px;height:48px;border-radius:15px;background:#e4f1ff;display:grid;place-items:center;font-size:25px;margin-bottom:18px}.loginKicker{font-size:11px;letter-spacing:3px;color:#1673b8;font-weight:800;margin:0}.loginPanelInner h2{font-size:31px;letter-spacing:-1px;margin:9px 0 6px;color:#102b46}.loginSubtitle{color:#708194;font-size:14px;margin:0 0 22px;line-height:1.5}.roleBtns{grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 20px}.roleBtns button{display:flex;flex-direction:column;gap:5px;align-items:center;border-radius:12px;padding:12px 5px;font-size:18px}.roleBtns button span{font-size:12px}.roleBtns button.sel{background:#176db5;color:#fff;border-color:#176db5}.fieldLabel{display:block;font-size:12px;font-weight:700;color:#334b61;margin-top:12px}.loginPanelInner input{border-radius:10px;background:#f9fbfd;padding:13px 14px;margin:6px 0 0}.loginPrimary{background:linear-gradient(90deg,#176db5,#0d4d88);border-radius:11px;margin-top:18px;padding:14px}.loginPrimary span{float:right;font-size:18px}.loginOr{display:flex;align-items:center;gap:12px;color:#a3afbb;font-size:11px;margin:16px 0}.loginOr span{height:1px;flex:1;background:#e5eaf0}.guestButton{margin:0;border:1px solid #dfe7ee}.forgotLink{border:0;background:none;color:#176db5;font-weight:700;font-size:12px;margin:13px auto 0;display:block}.loginNote{font-size:11px;line-height:1.6;color:#738398;background:#f3f7fa;padding:10px 12px;border-radius:9px;margin-top:15px}.loginBottom{text-align:center;font-size:10px;color:#a0acb8;margin-top:20px}
+@media(max-width:850px){#login.loginScreen{grid-template-columns:1fr}.welcomePanel{min-height:360px;padding:25px 28px}.welcomeContent{padding:32px 0 20px}.welcomeContent h1{font-size:clamp(34px,8vw,56px)}.welcomeCopy{margin:14px 0 20px;font-size:14px}.welcomeStats{gap:22px}.welcomeFooter{margin-top:20px}.loginPanel{padding:22px 15px}.loginPanelInner{max-width:480px}}
+@media(max-width:420px){.welcomePanel{min-height:320px}.welcomeStats{gap:16px}.welcomeStats b{font-size:19px}.welcomeFooter{font-size:9px}.loginPanelInner{padding:23px}}
+
+
+/* Admin dashboard inspired by the supplied reference */
+.adminDash{display:grid;gap:18px}
+.adminDash .dashTop{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.adminStats{display:grid;grid-template-columns:repeat(5,minmax(145px,1fr));gap:12px}
+.adminStat{background:#fff;border:1px solid #e5edf5;border-radius:15px;padding:17px;box-shadow:0 5px 18px #1d45620b}
+.adminStat .label{font-size:13px;color:#60738a}.adminStat .number{font-size:28px;font-weight:800;color:#16418a;margin:8px 0}.adminStat .foot{font-size:11px;color:#188b73}
+.masterGrid{display:grid;grid-template-columns:repeat(5,minmax(160px,1fr));gap:12px}
+.masterCard{background:#fff;border:1px solid #e6edf4;border-radius:16px;padding:17px;box-shadow:0 5px 18px #1d45620b}
+.masterIcon{width:40px;height:40px;border-radius:50%;background:#edf4ff;display:grid;place-items:center;font-size:20px;margin-bottom:12px}
+.masterCard h3{font-size:15px;margin:4px 0 12px}
+.actionChips{display:flex;flex-wrap:wrap;gap:7px}
+.actionChips button{border:1px solid #e5ebf1;background:#f4f7fa;color:#334b63;border-radius:8px;padding:8px 10px;font-size:11px}
+.actionChips button:hover{background:#e6f1ff;border-color:#b6d1f5}
+.dashLower{display:grid;grid-template-columns:1.4fr 1fr;gap:12px}
+.attBars{display:flex;align-items:end;gap:9px;height:150px;padding:12px 6px 0}
+.attBar{flex:1;min-width:8px;background:linear-gradient(180deg,#71b7ff,#4389e4);border-radius:6px 6px 0 0;position:relative}
+.attBar span{position:absolute;top:-20px;left:50%;transform:translateX(-50%);font-size:10px;font-weight:700}
+.alertItem{padding:12px;border-radius:10px;background:#fff5f5;border:1px solid #f6dede;margin:8px 0;display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13px}
+.adminDash .sectionTitle{font-weight:800;margin:0 0 2px}
+@media(max-width:1100px){.adminStats{grid-template-columns:repeat(3,1fr)}.masterGrid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:700px){.adminStats{grid-template-columns:repeat(2,1fr)}.masterGrid{grid-template-columns:repeat(2,1fr)}.dashLower{grid-template-columns:1fr}}
+@media(max-width:420px){.adminStats,.masterGrid{grid-template-columns:1fr}}
+
+/* Premium midnight blue + black dashboard refresh */
+:root{--navy:#07111f;--blue:#2563eb;--teal:#38bdf8;--bg:#0b1220;--white:#111c2d;--ink:#e8f1ff;--muted:#91a5bf}
+body{background:var(--bg);color:var(--ink)}
+.topbar{background:linear-gradient(100deg,#030712,#0b1b33 60%,#102c52);border-bottom:1px solid #1c3c67;box-shadow:0 8px 28px #0005}
+.side{background:#080f1c;border-right:1px solid #1b2e49}
+.side button{background:transparent;color:#a9bdd5}
+.side button:hover,.side button.active{background:linear-gradient(90deg,#102b4d,#123c69);color:#eaf4ff;border:1px solid #1e4d7e}
+main{background:radial-gradient(circle at 95% 0%,#13284955,transparent 34%)}
+.pageTitle h2{color:#e9f3ff}
+.card,.adminStat,.masterCard,.loginPanelInner{background:linear-gradient(145deg,#111d30,#0d1728);border:1px solid #233752;color:#e6f0ff;box-shadow:0 12px 32px #0003}
+.stat,.adminStat .number{color:#60a5fa}
+.adminStat .label,.muted{color:#91a5bf}
+.adminStat .foot{color:#34d399}
+.masterIcon{background:#132b49;border:1px solid #23466f}
+.actionChips button{background:#14243a;color:#b9d5f4;border-color:#2b4565}
+.actionChips button:hover{background:#1d3b61;border-color:#3d78ba}
+input,select,textarea{background:#0b1627;color:#e6f0ff;border-color:#29415f}
+input::placeholder,textarea::placeholder{color:#7189a4}
+th{background:#14243a;color:#d5e8ff}td{color:#d5e3f5;border-color:#233752}
+.btn{background:linear-gradient(90deg,#2563eb,#0ea5e9)}.btn.secondary{background:#172941;color:#d7e9ff;border:1px solid #2a4769}.btn.success{background:#047857}.btn.danger{background:#b91c1c}
+.notice{background:#14243a;border-left-color:#38bdf8;color:#dbeafe}
+.pill{background:#173554;color:#8ecaff}
+.alertItem{background:#281d2b;border-color:#50304a;color:#f5d7e2}
+.calendarGrid .calHead{background:#17304e;color:#cde4ff}.calCell{background:#0f1c2e;border-color:#223954}.calCell.today{background:#102d3b;border-color:#38bdf8}
+#login.loginScreen{background:#050a13}
+.welcomePanel{background:linear-gradient(115deg,#030712e8,#071a33d0),url(https://images.unsplash.com/photo-1580582932707-520aed937b7b?auto=format&fit=crop&w=1800&q=85) center/cover}
+.welcomePanel:before{background:linear-gradient(110deg,#020611f0,#08244ad1 60%,#064e72aa)}
+.loginPanel{background:linear-gradient(145deg,#070d18,#0b1a2c)}
+.loginPanelInner h2{color:#e8f3ff}.loginSubtitle{color:#9bb0c8}.loginNote{background:#122238;color:#a8bfd9}.loginBottom{color:#6e86a2}
+.roleBtns button{background:#13243a;color:#a9c8e9;border-color:#27415f}.roleBtns button.sel{background:linear-gradient(90deg,#2563eb,#0284c7)}
+.loginPrimary{background:linear-gradient(90deg,#2563eb,#0891b2)}
+@media(max-width:760px){.side{background:#080f1c}}
+.adminDash .dashTop h3,.sectionTitle{color:#dcecff}
+.adminStat{position:relative;overflow:hidden}.adminStat:after{content:'';position:absolute;right:-22px;top:-22px;width:70px;height:70px;border-radius:50%;background:#2563eb18}
+.masterCard{transition:transform .18s,border-color .18s}.masterCard:hover{transform:translateY(-3px);border-color:#3b6ca4}
+
+
+/* === FULL PORTAL VISUAL TRANSFORMATION (login screen intentionally preserved) === */
+#portal{--app-bg:#f4f6fc;--panel:#fff;--text:#18243a;--sub:#71809a;--accent:#6558e8;--accent2:#20b7a5;--line:#e7eaf3;}
+#portal .topbar{background:linear-gradient(110deg,#171b3c,#29245d 65%,#3c347f);padding:17px 26px;border:0;box-shadow:0 8px 28px #25225c22;position:sticky;top:0;z-index:20}
+#portal .brand{display:flex;align-items:center;gap:12px;font-size:17px;letter-spacing:.2px}
+#portal .brand:before{content:'🏫';display:grid;place-items:center;width:42px;height:42px;background:#ffffff18;border:1px solid #ffffff25;border-radius:14px;font-size:21px}
+#portal .userInfo{gap:12px;color:#f5f5ff}
+#portal .avatar{width:42px;height:42px;background:linear-gradient(135deg,#b9b5ff,#8fe4db);color:#25245d;box-shadow:0 5px 15px #0002}
+#portal .shell{background:var(--app-bg);min-height:calc(100vh - 75px)}
+#portal .side{width:255px;padding:18px 13px;background:#171a37;border:0;color:#c7cbe5;box-shadow:8px 0 28px #16173b08}
+#portal .side:before{content:'WORKSPACE';display:block;color:#777fae;font-size:10px;font-weight:900;letter-spacing:2.2px;padding:10px 13px 13px}
+#portal .side button{background:transparent;color:#b8bfdf;border:1px solid transparent;padding:12px 13px;border-radius:12px;margin:4px 0;font-size:13px;transition:all .18s;position:relative}
+#portal .side button:hover{background:#ffffff0c;color:#fff;transform:translateX(2px)}
+#portal .side button.active{background:linear-gradient(100deg,#6558e8,#8275f5);color:#fff;border:0;box-shadow:0 7px 20px #6558e844}
+#portal main{padding:clamp(18px,3vw,34px);background:radial-gradient(circle at 100% 0%,#e8e7ff88,transparent 30%),var(--app-bg)}
+#portal .pageTitle{margin-bottom:23px;align-items:flex-end}
+#portal .pageTitle h2{font-size:clamp(23px,2.5vw,31px);letter-spacing:-.8px;color:#19233d;font-weight:850}
+#portal .pageTitle:after{content:'GSSS NAKORA • STUDENT PORTAL';display:none}
+#portal .cards{gap:17px;grid-template-columns:repeat(auto-fit,minmax(205px,1fr))}
+#portal .card,#portal .adminStat,#portal .masterCard{background:var(--panel);border:1px solid var(--line);border-radius:19px;padding:20px;box-shadow:0 7px 24px #20264b08;color:var(--text);margin-bottom:15px;transition:transform .2s,box-shadow .2s,border-color .2s}
+#portal .card:hover{box-shadow:0 12px 30px #242b540d}
+#portal .tile{position:relative;overflow:hidden;min-height:148px}
+#portal .tile:after{content:'';position:absolute;right:-27px;bottom:-35px;width:105px;height:105px;border-radius:50%;background:linear-gradient(135deg,#6558e810,#20b7a510);pointer-events:none}
+#portal .tile:hover{transform:translateY(-4px);border-color:#c8c4ff;box-shadow:0 15px 30px #6558e815}
+#portal .tile .emoji{width:54px;height:54px;display:grid;place-items:center;border-radius:16px;background:#f0efff;font-size:27px;margin-bottom:8px}
+#portal .tile h3{font-size:16px;color:#202846;letter-spacing:-.2px}
+#portal .muted{color:var(--sub);font-size:13px;line-height:1.55}
+#portal .stat,#portal .adminStat .number{font-size:30px;font-weight:900;color:#6558e8}
+#portal .adminStats{gap:14px}
+#portal .adminStat{border-radius:18px;min-height:132px;position:relative;overflow:hidden}
+#portal .adminStat .label{color:#78839b;font-weight:600}
+#portal .adminStat .foot{color:#19a98d}
+#portal .masterGrid{gap:14px}
+#portal .masterCard{border-radius:18px}
+#portal .masterIcon{width:48px;height:48px;border-radius:15px;background:#f0efff;color:#6558e8;border:0}
+#portal .masterCard h3{color:#202846}
+#portal .actionChips button{background:#f6f7fc;color:#59637c;border:1px solid #e6e8f1;border-radius:9px;padding:8px 10px;transition:.15s}
+#portal .actionChips button:hover{background:#eeedff;color:#5b50d7;border-color:#d4d0ff}
+#portal .btn{background:linear-gradient(100deg,#6558e8,#8174f6);border-radius:11px;padding:11px 16px;box-shadow:0 5px 13px #6558e825}
+#portal .btn.secondary{background:#f0f1f8;color:#45516e;border:1px solid #e4e6f0;box-shadow:none}
+#portal .btn.success{background:linear-gradient(100deg,#12a889,#29c6a4)}
+#portal .btn.danger{background:linear-gradient(100deg,#e44c67,#f06b79)}
+#portal input,#portal select,#portal textarea{background:#fff;color:#23304a;border:1px solid #e1e5ef;border-radius:11px;padding:12px 14px;box-shadow:0 2px 5px #1c244b03;outline:none}
+#portal input:focus,#portal select:focus,#portal textarea:focus{border-color:#a9a2ff;box-shadow:0 0 0 3px #6558e815}
+#portal input::placeholder,#portal textarea::placeholder{color:#a1abc0}
+#portal .notice{background:#fff8e9;border-left:4px solid #f2b84b;color:#7c5c20;border-radius:12px}
+#portal .pill{background:#eeedff;color:#5d52d7;font-weight:700}
+#portal .item{border-bottom-color:#edf0f6;color:#26324c}
+#portal table{border-spacing:0}
+#portal th{background:#f3f4fa;color:#5b6680;font-size:12px;letter-spacing:.4px;text-transform:uppercase}
+#portal td{color:#36415c;border-color:#edf0f5}
+#portal .tableWrap{border-radius:15px}
+#portal .calendarGrid{gap:7px}
+#portal .calHead{background:#eeedff;color:#5d52d7;border-radius:10px}
+#portal .calCell{background:#fff;border:1px solid #e8eaf3;border-radius:11px}
+#portal .calCell.today{background:#f0efff;border:2px solid #8075f3}
+#portal .alertItem{background:#fff3f5;border-color:#ffe0e5;color:#8a3e54;border-radius:12px}
+#portal .attBar{background:linear-gradient(180deg,#8b82ff,#6558e8);border-radius:9px 9px 2px 2px}
+#portal .sectionTitle{color:#202846;font-size:17px;font-weight:850}
+#portal .dashTop{margin-bottom:3px}
+#portal .hide{display:none!important}
+@media(max-width:760px){#portal .topbar{padding:12px 15px}#portal .side{width:100%;display:flex;overflow-x:auto;padding:9px;background:#171a37}#portal .side:before{display:none}#portal .side button{flex:0 0 auto;white-space:nowrap;padding:10px 12px}#portal .side button span{display:inline}#portal main{padding:15px}#portal .cards{grid-template-columns:repeat(auto-fit,minmax(155px,1fr));gap:11px}#portal .card,#portal .adminStat,#portal .masterCard{padding:15px;border-radius:15px}}
+@media(max-width:440px){#portal .cards{grid-template-columns:1fr 1fr}#portal .tile{min-height:130px}#portal .tile .emoji{width:45px;height:45px;font-size:23px}#portal .pageTitle h2{font-size:22px}}
+
+</style></head>
+<body>
+<div id="login" class="loginScreen">
+  <div class="welcomePanel">
+    <div class="welcomeTop"><div class="schoolMark">🏫</div><span>GSSS · NAKORA</span></div>
+    <div class="welcomeContent"><div class="eyebrow">LEARN · GROW · ACHIEVE</div>
+      <h1>Government<br><span>Senior Secondary</span><br>School</h1>
+      <div class="nakoraTag">NAKORA</div>
+      <p class="welcomeCopy">A place to learn, discover your potential, and build a brighter future.</p>
+      <div class="welcomeStats"><div><b>6–12</b><small>Classes</small></div><div><b>∞</b><small>Learning</small></div><div><b>1</b><small>Community</small></div></div>
+    </div>
+    <div class="welcomeFooter">ज्ञान · अनुशासन · सफलता <span>✦</span> SCHOOL PORTAL</div>
+    <div class="decorCircle circleOne"></div><div class="decorCircle circleTwo"></div>
+  </div>
+  <div class="loginPanel"><div class="loginPanelInner">
+    <div class="loginSmallMark">🏫</div><p class="loginKicker">SCHOOL PORTAL</p><h2>Welcome back!</h2><p class="loginSubtitle">Choose your account type and sign in to continue.</p>
+    <div class="roleBtns"><button class="sel" onclick="chooseRole('Student',this)">🎓<span>Student</span></button><button onclick="chooseRole('Teacher',this)">👩‍🏫<span>Teacher</span></button><button onclick="chooseRole('Admin',this)">🔐<span>Admin</span></button></div>
+    <label class="fieldLabel" for="loginId">Username / ID</label><input id="loginId" placeholder="Enter your ID" autocomplete="username">
+    <label class="fieldLabel" for="loginPass">Password</label><input id="loginPass" type="password" placeholder="Enter password" autocomplete="current-password">
+    <button class="btn full loginPrimary" onclick="login()">Sign in <span>→</span></button>
+    <div class="loginOr"><span></span>OR<span></span></div><button class="btn secondary full guestButton" onclick="guest()">Continue as Guest</button>
+    <button class="forgotLink" onclick="forgot()">Forgot password?</button>
+    <div class="loginNote">Demo mode: किसी भी ID के साथ password <b>demo</b> डालें। Guest से बिना login portal देख सकते हैं।</div>
+    <div class="loginBottom">Government Senior Secondary School · Nakora</div>
+  </div></div>
+</div>
+<div id="portal">
+<header class="topbar"><div class="brand">🏫 GSSS NAKORA <small style="font-weight:400">| School Portal</small></div><div class="userInfo"><div class="avatar" id="avatar">U</div><div><b id="userName">User</b><div id="userRole" style="font-size:12px;color:#bfe5f2"></div></div><button class="btn secondary" onclick="logout()">Logout</button></div></header>
+<div class="shell"><nav class="side" id="nav"></nav><main id="main"></main></div></div>
+<script>
+const subjectsByClass=c=>c<=10?["Hindi","English","Punjabi","Mathematics","Science","Social Science","Physical Education"]:["Hindi","English","Punjabi","Mathematics","History","Economics","Geography","Computer"];
+let role="Student",user="Guest",cls="6",page="Home",chosenSubject="",chosenLesson=1;
+let data=JSON.parse(localStorage.getItem("gsssDemo")||'{"notices":[],"homework":[],"quizzes":[],"messages":[],"events":[],"resources":[],"history":"Government Senior Secondary School Nakora aims to provide quality education, discipline, sports and good values.","gallery":[],"attendance":[],"marks":[]}');
+let profileImage=localStorage.getItem("gsssProfilePhoto")||"",calendarMonth=new Date().getMonth(),calendarYear=new Date().getFullYear(),pageStack=[];
+function canManage(){return role==="Teacher"||role==="Admin"}
+function save(){localStorage.setItem("gsssDemo",JSON.stringify(data))}
+function goBack(){if(pageStack.length)render(pageStack.pop());else render("Home")}
+function changeMonth(delta){calendarMonth+=delta;if(calendarMonth<0){calendarMonth=11;calendarYear--}if(calendarMonth>11){calendarMonth=0;calendarYear++}drawCalendar()}
+function drawCalendar(){let el=document.getElementById("calendarGrid");if(!el)return;let d=new Date(calendarYear,calendarMonth,1),days=new Date(calendarYear,calendarMonth+1,0).getDate(),offset=d.getDay(),today=new Date();document.getElementById("calTitle").textContent=d.toLocaleDateString(undefined,{month:"long",year:"numeric"});let html=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].map(x=>`<div class="calHead">${x}</div>`).join("");for(let i=0;i<offset;i++)html+=`<div class="calCell empty"></div>`;for(let n=1;n<=days;n++){let key=`${calendarYear}-${String(calendarMonth+1).padStart(2,"0")}-${String(n).padStart(2,"0")}`,ev=data.events.filter(e=>e.date===key),isToday=key===`${today.getFullYear()}-${String(today.getMonth()+1).padStart(2,"0")}-${String(today.getDate()).padStart(2,"0")}`;html+=`<div class="calCell ${isToday?"today":""}"><b>${n}</b>${ev.map(e=>`<small>${esc(e.name)}</small>`).join("")}</div>`}el.innerHTML=html}
+function setTheme(v){document.body.style.background=v==="dark"?"#172331":"var(--bg)";document.body.style.color=v==="dark"?"#f3f6f8":"var(--ink)";alert("Theme applied in this preview") }
+function deleteGallery(i){if(!canManage())return alert("Only Teacher/Admin can delete gallery photos");data.gallery.splice(i,1);save();render("Gallery")}
+function chooseRole(r,b){role=r;document.querySelectorAll(".roleBtns button").forEach(x=>x.classList.remove("sel"));b.classList.add("sel")}
+function login(){let id=document.getElementById("loginId").value.trim(),pw=document.getElementById("loginPass").value;if(!id||!pw)return alert("ID और password भरें");if(pw!=="demo")return alert("Demo password: demo");enter(id,role)}
+function guest(){enter("Guest", "Guest")}
+function enter(n,r){user=n;role=r;document.getElementById("login").style.display="none";document.getElementById("portal").style.display="block";document.getElementById("userName").textContent=n;document.getElementById("userRole").textContent=r;document.getElementById("avatar").textContent=n.slice(0,1).toUpperCase();buildNav();render("Home")}
+function logout(){document.getElementById("portal").style.display="none";document.getElementById("login").style.display="grid"}
+const navItems=[["👤","My Profile"],["🏠","Home"],["🏫","My Classes"],["📒","Upload Homework"],["📝","Quiz"],["👥","Students"],["📢","Notifications"],["🖼️","Gallery"],["📜","School History"],["🎓","My Courses"],["📚","Resources"],["💬","Messages"],["📅","Calendar"],["🕒","Timetable"],["✔️","Attendance"],["🏆","Results"],["⬇️","Download Center"],["⚙️","Customization"],["⚙️","Admin Panel"]];
+function buildNav(){let el=document.getElementById("nav");el.innerHTML=navItems.map(([i,t])=>`<button onclick="render('${t}')" class="${page===t?'active':''}">${i}<span>${t}</span></button>`).join("")}
+function title(t,sub=""){return `<div class="pageTitle"><div><button class="btn secondary" onclick="goBack()">← Back</button> <button class="btn secondary" onclick="render('Home')">⌂ Home</button> <h2 style="display:inline-block;margin-left:10px">${t}</h2></div>${sub?`<span class="muted">${sub}</span>`:""}</div>`}
+function render(p){if(p!==page&&page!=="Home")pageStack.push(page);page=p;buildNav();let m=document.getElementById("main");if(p==="Home"){m.innerHTML=title("Welcome, "+user+" 👋","Role: "+role)+`<div class="notice">विद्यालय के School Portal में आपका स्वागत है। बाईं ओर menu से अपनी जरूरत का option चुनें।</div><div class="cards"><div class="card"><div class="stat">${data.homework.length}</div><b>Homework posts</b></div><div class="card"><div class="stat">${data.quizzes.length}</div><b>Available quizzes</b></div><div class="card"><div class="stat">${data.notices.length}</div><b>School notices</b></div><div class="card"><div class="stat">${data.messages.length}</div><b>Messages</b></div></div><div class="card"><h3>Latest Notice</h3>${data.notices.slice(0,3).map(n=>`<div class="notice"><b>${esc(n.title)}</b><p>${esc(n.text)}</p></div>`).join("")||"No notices posted yet."}</div>`}
+else if(p==="My Profile"){m.innerHTML=title("👤 My Profile")+`<div class="card"><label for="profileFile" style="cursor:pointer"><div class="crest" id="profileCircle" style="overflow:hidden;cursor:pointer">${profileImage?`<img src="${profileImage}" style="width:100%;height:100%;object-fit:cover">`:`👤`}</div><p style="text-align:center;color:#176b98">📷 Photo पर click करके बदलें</p></label><input id="profileFile" type="file" accept="image/*" onchange="previewPhoto(event)"><h3>${esc(user)}</h3><p>Role: ${role}</p><p>School: Government Senior Secondary School Nakora</p><p>Demo ID: ${esc(user)}</p><button class="btn" onclick="editName()">Edit name</button></div>`}
+else if(p==="My Classes"){m.innerHTML=title("🏫 My Classes","School class learning");m.innerHTML+=`<div class="cards">${Array.from({length:7},(_,i)=>6+i).map(c=>`<div class="card tile" onclick="openClass(${c})"><div class="emoji">🎓</div><h3>Class ${c}</h3><p class="muted">Subjects · Lessons · Homework · Attendance</p></div>`).join("")}</div>`}
+else if(p==="My Courses"){m.innerHTML=title("🎓 My Courses","Skill and extra learning");let courses=[['💻','Computer Basics','Typing, files, internet and computer fundamentals'],['🌐','Web Designing','HTML, CSS and website layout'],['🧑‍💻','Web Development','JavaScript and interactive websites'],['📊','Excel & Data','Spreadsheets, formulas and charts'],['🗣️','English Practice','Vocabulary and communication'],['🎨','Graphic Design','Design basics and creative tools'],['🔐','Cyber Safety','Safe internet and digital awareness'],['🐍','Python Basics','Programming fundamentals']];m.innerHTML+=`<div class="cards">${courses.map(([ico,n,d])=>`<div class="card tile" onclick="alert('${n} course preview: lessons and material can be added by Admin/Teacher in the connected version.')"><div class="emoji">${ico}</div><h3>${n}</h3><p class="muted">${d}</p><span class="pill">Open course</span></div>`).join("")}</div><div class="notice">My Courses अलग है: इसमें school classes के अलावा extra skills और short courses रखे जा सकते हैं।</div>`}
+else if(p==="Quiz"){m.innerHTML=title("📝 Quiz Center")+`<div class="card"><h3>Create quiz (Teacher/Admin demo)</h3><div class="row"><select id="qclass">${classOpts()}</select><input id="qsubject" placeholder="Subject"></div><input id="qtitle" placeholder="Quiz title"><textarea id="qdesc" placeholder="Question(s), options and correct answers (demo text)"></textarea><button class="btn" onclick="addQuiz()">Publish Quiz</button></div><div class="card"><h3>Available quizzes</h3>${data.quizzes.map(q=>`<div class="item"><b>${esc(q.title)}</b> · Class ${q.cl} · ${esc(q.subject)}<p>${esc(q.desc)}</p><button class="btn secondary" onclick="alert('Demo quiz: Questions teacher द्वारा इस prototype में लिखे गए हैं।')">Attempt</button></div>`).join("")||"No quiz available."}</div>`}
+else if(p==="Homework"||p==="Upload Homework"){m.innerHTML=title("📒 Homework")+`${canManage()?`<div class="card"><h3>Upload homework (Teacher/Admin)</h3><div class="row"><select id="hclass">${classOpts()}</select><input id="hsub" placeholder="Subject"></div><input id="htitle" placeholder="Homework title"><textarea id="htext" placeholder="Instructions / questions"></textarea><input id="hdate" type="date"><label>Attach file (demo supports local selection)</label><input id="hfile" type="file" accept=".pdf,image/*"><button class="btn" onclick="addHW()">Publish Homework</button></div>`:`<div class="notice">Students/Guests can view homework and submit their answers. Upload is available to Teacher/Admin only.</div>`}<div class="card"><h3>Homework list</h3>${data.homework.filter(h=>role!=="Student"||h.cl===cls).map(h=>`<div class="item"><b>Class ${h.cl} · ${esc(h.sub)} · ${esc(h.title)}</b><p>${esc(h.text)}</p><small>Due: ${h.due||"Not specified"}</small>${role==="Student"?`<textarea placeholder="Write your answer"></textarea><button class="btn secondary" onclick="alert('Demo submission: answer captured locally in this preview.')">Submit answer</button>`:""}</div>`).join("")||"No homework yet."}</div>`}
+else if(p==="Students"){m.innerHTML=title("👥 Students")+`<div class="card"><div class="row"><select id="sclass" onchange="renderStudents()"><option value="">All classes</option>${classOpts()}</select><input id="ssearch" placeholder="Search name/ID" oninput="renderStudents()"></div><div id="studentTable"></div></div>`;renderStudents()}
+else if(p==="Notifications"){m.innerHTML=title("📢 Notice Board")+`<div class="card"><h3>Post notice</h3><input id="ntitle" placeholder="Title"><textarea id="ntext" placeholder="Notice message"></textarea><button class="btn" onclick="addNotice()">Publish notice</button></div><div class="card">${data.notices.map(n=>`<div class="notice"><b>${esc(n.title)}</b><p>${esc(n.text)}</p><small>${n.date}</small></div>`).join("")||"No notices."}</div>`}
+else if(p==="Gallery"){m.innerHTML=title("🖼️ School Gallery")+`${canManage()?`<div class="card"><h3>Upload photo (Teacher/Admin)</h3><input type="file" accept="image/*" multiple onchange="addGallery(event)"><p class="muted">Demo photos save in this browser only.</p></div>`:`<div class="notice">Gallery upload केवल Teacher/Admin के लिए है। Students और Guests फोटो देख सकते हैं।</div>`}<div class="cards">${data.gallery.map(g=>`<div class="card"><img src="${g.src}" style="width:100%;border-radius:9px"><p>${esc(g.name)}</p>${canManage()?`<button class="btn danger" onclick="deleteGallery(${data.gallery.indexOf(g)})">Delete</button>`:""}</div>`).join("")}</div>`}
+else if(p==="School History"){m.innerHTML=title("📜 School History")+`<div class="card"><textarea id="hist" style="min-height:180px">${esc(data.history)}</textarea><button class="btn" onclick="data.history=document.getElementById('hist').value;save();alert('Saved on this browser')">Save History</button></div>`}
+else if(p==="Resources"||p==="Download Center"){m.innerHTML=title("📚 "+p)+`<div class="card"><h3>Add resource / PDF link</h3><input id="rtitle" placeholder="Resource title"><select id="rclass">${classOpts()}</select><input id="rsub" placeholder="Subject"><input id="rlink" placeholder="PDF or website link (https://...)"><button class="btn" onclick="addResource()">Add link</button></div><div class="card">${data.resources.map(r=>`<div class="item"><b>${esc(r.title)}</b> · Class ${r.cl} · ${esc(r.sub)}<p><a href="${escAttr(r.link)}" target="_blank" rel="noopener">Open resource</a></p></div>`).join("")||"No resources."}</div>`}
+else if(p==="Messages"){m.innerHTML=title("💬 Messages")+`<div class="card"><h3>Send message</h3><input id="to" placeholder="To (teacher/student name)"><textarea id="msg" placeholder="Message about books, homework or issue"></textarea><button class="btn" onclick="sendMsg()">Send</button></div><div class="card">${data.messages.map(x=>`<div class="item"><b>${esc(x.from)} → ${esc(x.to)}</b><p>${esc(x.text)}</p></div>`).join("")||"No messages."}</div>`}
+else if(p==="Calendar"){m.innerHTML=title("📅 School Calendar")+`<div class="card"><div class="row"><button class="btn secondary" onclick="changeMonth(-1)">← Previous</button><h3 id="calTitle" style="text-align:center;margin:8px">Month</h3><button class="btn secondary" onclick="changeMonth(1)">Next →</button></div><div id="calendarGrid" class="calendarGrid"></div></div>${canManage()?`<div class="card"><h3>Add school event / holiday / exam</h3><div class="row"><input type="date" id="edate"><input id="ename" placeholder="Event / holiday / exam"></div><button class="btn" onclick="addEvent()">Add event</button></div>`:""}<div class="card"><h3>Events</h3>${data.events.sort((a,b)=>a.date.localeCompare(b.date)).map(e=>`<div class="notice"><b>${e.date}</b> — ${esc(e.name)}</div>`).join("")||"No events added yet."}</div>`;drawCalendar()}
+else if(p==="Timetable"){m.innerHTML=title("🕒 Timetable")+`<div class="card tableWrap"><table><tr><th>Period</th><th>Time</th><th>Subject</th></tr>${Array.from({length:8},(_,i)=>`<tr><td>${i+1}</td><td>${8+i}:00 – ${8+i}:45</td><td>${subjectsByClass(Number(cls))[i%subjectsByClass(Number(cls)).length]}</td></tr>`).join("")}</table><p class="muted">Sample timetable—school द्वारा वास्तविक schedule भरना होगा।</p></div>`}
+else if(p==="Attendance"){m.innerHTML=title("✔️ Attendance")+`<div class="card"><div class="row"><select id="ac">${classOpts()}</select><input id="an" placeholder="Student name/ID"></div><select id="ast"><option>Present</option><option>Absent</option><option>Late</option></select><button class="btn" onclick="markAtt()">Mark attendance</button></div><div class="card">${data.attendance.map(a=>`<div class="item">${a.date} · Class ${a.cl} · ${esc(a.name)} · <b>${a.status}</b></div>`).join("")||"No attendance entries."}</div>`}
+else if(p==="Results"){m.innerHTML=title("🏆 Results")+`<div class="card"><div class="row"><select id="mc">${classOpts()}</select><input id="mn" placeholder="Student name"></div><input id="msub" placeholder="Subject"><input id="score" type="number" min="0" max="100" placeholder="Marks out of 100"><button class="btn" onclick="addMark()">Save marks</button></div><div class="card">${data.marks.map(x=>`<div class="item">Class ${x.cl} · ${esc(x.name)} · ${esc(x.sub)}: <b>${x.score}/100</b></div>`).join("")||"No marks entered."}</div>`}
+else if(p==="Customization"){m.innerHTML=title("⚙️ Customization")+`<div class="card"><h3>Appearance</h3><div class="row"><select id="themePick"><option value="default">Default Blue</option><option value="dark">Dark mode</option></select><button class="btn" onclick="setTheme(themePick.value)">Apply theme</button></div><p class="muted">Demo: theme preference is applied to this browser.</p></div><div class="card"><h3>School portal settings</h3><p>School name: Government Senior Secondary School Nakora</p><p>Sidebar order, role-based controls and basic portal preferences.</p></div>`}
+else if(p==="User Permissions"){m.innerHTML=title("🛡️ User Roles & Permissions","Demo role overview")+`<div class="cards"><div class="card"><h3>Admin</h3><p>Full portal management, settings and reports.</p></div><div class="card"><h3>Teacher</h3><p>Homework, gallery, notices, calendar and classroom tools.</p></div><div class="card"><h3>Student</h3><p>View classes, homework, resources and submit demo answers.</p></div><div class="card"><h3>Guest</h3><p>Read-only preview access.</p></div></div><div class="notice">These are visual demo roles. Real security must be enforced by a server, not browser-only code.</div>`}
+else if(p==="Teachers"){m.innerHTML=title("👩‍🏫 Teacher Management","Demo list")+`<div class="card"><div class="row"><input placeholder="Search teacher (demo)"><button class="btn" onclick="alert('Demo: add teacher form')">＋ Add Teacher</button></div><div class="tableWrap"><table><tr><th>Teacher</th><th>Assigned Classes</th><th>Status</th><th>Action</th></tr>${Array.from({length:8},(_,i)=>`<tr><td>Teacher ${i+1}</td><td>${6+i%7}, ${7+i%7}</td><td><span class="pill">Active</span></td><td><button class="btn secondary" onclick="alert('Demo teacher profile')">View</button></td></tr>`).join("")}</table></div></div>`}
+else if(p==="Fee Management"){m.innerHTML=title("💳 Fee Management","Demo fee records")+`<div class="cards"><div class="card"><h3>Unpaid records</h3><div class="stat">124</div></div><div class="card"><h3>Paid today</h3><div class="stat">86</div></div><div class="card"><h3>Collected (demo)</h3><div class="stat">₹42,500</div></div></div><div class="card"><h3>Fee Status</h3><div class="tableWrap"><table><tr><th>Student</th><th>Class</th><th>Amount</th><th>Status</th></tr>${demoStudents.slice(0,8).map((s,i)=>`<tr><td>${esc(s.name)}</td><td>${s.cl}</td><td>₹${1500+(i*250)}</td><td>${i%3?"Pending":"Paid"}</td></tr>`).join("")}</table></div><div class="notice">Demo fee data only. No payment collection is connected.</div></div>`}
+else if(p==="System Logs"){m.innerHTML=title("🧾 System Logs","Demo activity log")+`<div class="card"><div class="tableWrap"><table><tr><th>Time</th><th>Activity</th><th>Role</th></tr><tr><td>Today</td><td>Portal opened</td><td>${esc(role)}</td></tr><tr><td>Today</td><td>Dashboard viewed</td><td>Admin</td></tr><tr><td>Demo</td><td>Homework / gallery / calendar actions are stored locally</td><td>System</td></tr></table></div></div>`}
+else if(p==="Admin Panel"){
+if(role!=="Admin"){m.innerHTML=title("🔐 Admin Dashboard")+"<div class='notice'>This dashboard is available to Admin role only in this demo.</div>";}
+else{
+let present=demoStudents.length-2,absent=2,attendance=[99,90,95,88,85,89,92,91,90,95,90,80];
+m.innerHTML=title("Admin Dashboard","Welcome back. Here is your overview.")+`
+<div class="adminDash">
+<div class="notice">📊 यह dashboard अभी demo/sample data पर है। स्कूल के verified records/database connect होने पर numbers वास्तविक और live होंगे।</div>
+<div class="dashTop"><h3 class="sectionTitle">School Administration Overview</h3><div class="row" style="flex:0"><button class="btn secondary" onclick="exportAdminData()">⬇ Export Data</button><button class="btn" onclick="addDemoStudent()">＋ Add Student</button></div></div>
+<div class="adminStats">
+<div class="adminStat"><div class="label">Total Students (sample)</div><div class="number">${demoStudents.length.toLocaleString()}</div><div class="foot">✓ Present: ${present.toLocaleString()}　<span style="color:#f87171">Absent: ${absent}</span></div></div>
+<div class="adminStat"><div class="label">Total Teachers</div><div class="number">68</div><div class="foot">✓ Present: 63　<span style="color:#f87171">Absent: 5</span></div></div>
+<div class="adminStat"><div class="label">Total Classes</div><div class="number">7</div><div class="foot">Sections: 14</div></div>
+<div class="adminStat"><div class="label">System Users</div><div class="number">2,650</div><div class="foot">Accounts: Demo count</div></div>
+<div class="adminStat"><div class="label">Deleted Records</div><div class="number">12</div><div class="foot">Demo count</div></div>
+</div>
+<h3 class="sectionTitle">Master Control Panel</h3>
+<div class="masterGrid">
+<div class="masterCard"><div class="masterIcon">🎓</div><h3>Student Management</h3><div class="actionChips"><button onclick="render('Students')">View Students</button><button onclick="addDemoStudent()">Add New</button><button onclick="render('Students')">Edit Profile</button><button onclick="render('Students')">Delete / Suspend</button><button onclick="exportAdminData()">Import / Export</button></div></div>
+<div class="masterCard"><div class="masterIcon">🧑‍💼</div><h3>User Roles & Permissions</h3><div class="actionChips"><button onclick="render('User Permissions')">Create Role</button><button onclick="render('User Permissions')">Admin Access</button><button onclick="render('User Permissions')">Teacher Access</button><button onclick="render('User Permissions')">Manage Permissions</button></div></div>
+<div class="masterCard"><div class="masterIcon">👩‍🏫</div><h3>Teacher Management</h3><div class="actionChips"><button onclick="render('Teachers')">Assign Classes</button><button onclick="render('Teachers')">Teacher List</button><button onclick="render('Teachers')">Update Role</button><button onclick="render('Teachers')">View Profile</button></div></div>
+<div class="masterCard"><div class="masterIcon">🏫</div><h3>Class & Section Control</h3><div class="actionChips"><button onclick="render('My Classes')">Assign Teacher</button><button onclick="render('My Classes')">Create Class</button><button onclick="render('My Classes')">Manage Sections</button><button onclick="render('Timetable')">Timetable</button></div></div>
+<div class="masterCard"><div class="masterIcon">📚</div><h3>Subject Management</h3><div class="actionChips"><button onclick="render('My Classes')">Add Subjects</button><button onclick="render('My Classes')">Assign to Class</button><button onclick="render('Resources')">Syllabus / Resources</button></div></div>
+<div class="masterCard"><div class="masterIcon">💳</div><h3>Fee Management</h3><div class="actionChips"><button onclick="render('Fee Management')">Fee Records</button><button onclick="render('Fee Management')">Unpaid Fees</button><button onclick="render('Fee Management')">Fee Report</button></div></div>
+<div class="masterCard"><div class="masterIcon">🗓️</div><h3>Schedules & Attendance</h3><div class="actionChips"><button onclick="render('Timetable')">Class Schedules</button><button onclick="render('Attendance')">Attendance</button><button onclick="render('Calendar')">School Calendar</button></div></div>
+<div class="masterCard"><div class="masterIcon">⚙️</div><h3>System Settings</h3><div class="actionChips"><button onclick="render('Customization')">Settings</button><button onclick="render('User Permissions')">Manage Users</button><button onclick="render('System Logs')">System Logs</button></div></div>
+<div class="masterCard"><div class="masterIcon">📈</div><h3>Reports & Data</h3><div class="actionChips"><button onclick="render('Results')">Results</button><button onclick="render('Attendance')">Attendance Report</button><button onclick="exportAdminData()">Export Data</button></div></div>
+<div class="masterCard"><div class="masterIcon">🛟</div><h3>Help & Support</h3><div class="actionChips"><button onclick="render('Messages')">Contact / Messages</button><button onclick="alert('Demo help: Admin controls are preview-only.')">Help Center</button></div></div>
+</div>
+<div class="dashLower">
+<div class="card"><div class="dashTop"><h3 class="sectionTitle">Attendance by Class (Today)</h3><button class="btn secondary" onclick="render('Attendance')">View Details</button></div><div class="attBars">${attendance.map((n,i)=>`<div class="attBar" style="height:${n}%"><span>${n}%</span></div>`).join("")}</div><div style="display:flex;justify-content:space-around;font-size:11px;color:#708399">${attendance.map((n,i)=>`<span>${i<7?`Class ${i+6}`:""}</span>`).join("")}</div></div>
+<div class="card"><h3 class="sectionTitle">System Alerts</h3><div class="alertItem"><span>🧾 Demo unpaid fee records</span><button class="btn danger" onclick="render('Fee Management')">Review</button></div><div class="alertItem" style="background:#fff9ed;border-color:#f3e2bf"><span>📢 Notices posted: ${data.notices.length}</span><button class="btn secondary" onclick="render('Notifications')">Open</button></div><div class="alertItem" style="background:#eef8ff;border-color:#d6eaf8"><span>📒 Homework posts: ${data.homework.length}</span><button class="btn secondary" onclick="render('Upload Homework')">View</button></div></div>
+</div>
+<div class="notice">Dashboard prototype: counts and administrative controls are demo/local. Real student records, roles, fees and secure permission enforcement require a server-side database and authentication.</div>
+</div>`;
+}}
+
+else m.innerHTML=title(p)}
+function classOpts(){return Array.from({length:7},(_,i)=>6+i).map(c=>`<option value="${c}" ${c==cls?"selected":""}>Class ${c}</option>`).join("")}
+function openClass(c){cls=String(c);render("Subjects");}
+function addDemoStudent(){if(role!=="Admin")return alert("Admin only");let nm=prompt("Student name (demo):");if(!nm)return;let cl=prompt("Class 6–12:","6");if(!cl||Number(cl)<6||Number(cl)>12)return alert("Please enter class 6 to 12");demoStudents.push({name:nm.trim(),id:"ST"+(101+demoStudents.length),cl:Number(cl),progress:0});render("Admin Panel")}
+function exportAdminData(){let payload={students:demoStudents,portalData:data,exportedAt:new Date().toISOString()};let blob=new Blob([JSON.stringify(payload,null,2)],{type:"application/json"});let a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="GSSS-Nakora-Demo-Export.json";a.click();URL.revokeObjectURL(a.href)}
+function renderStudents(){let el=document.getElementById("studentTable");if(!el)return;let c=document.getElementById("sclass").value,s=(document.getElementById("ssearch").value||"").toLowerCase();let list=demoStudents.filter(x=>(!c||x.cl==c)&&(`${x.name} ${x.id}`.toLowerCase().includes(s)));el.innerHTML=`<div class="tableWrap"><table><tr><th>Name</th><th>ID</th><th>Class</th><th>Demo progress</th></tr>${list.map(x=>`<tr><td>${x.name}</td><td>${x.id}</td><td>${x.cl}</td><td>${x.progress}%</td></tr>`).join("")}</table></div>`}
+let demoStudents=Array.from({length:28},(_,i)=>({name:"Student "+(i+1),id:"ST"+String(101+i),cl:6+i%7,progress:50+(i*7)%50}));
+function addQuiz(){data.quizzes.unshift({cl:qclass.value,subject:qsubject.value,title:qtitle.value,desc:qdesc.value});save();render("Quiz")}
+function addHW(){if(!canManage())return alert("Homework upload Teacher/Admin only");data.homework.unshift({cl:hclass.value,sub:hsub.value,title:htitle.value,text:htext.value,due:hdate.value});save();render("Upload Homework")}
+function addNotice(){data.notices.unshift({title:ntitle.value,text:ntext.value,date:new Date().toLocaleDateString()});save();render("Notifications")}
+function addResource(){data.resources.unshift({title:rtitle.value,cl:rclass.value,sub:rsub.value,link:rlink.value});save();render(page)}
+function sendMsg(){data.messages.unshift({from:user,to:to.value,text:msg.value});save();render("Messages")}
+function addEvent(){if(!canManage())return alert("Only Teacher/Admin can add calendar events");if(!edate.value||!ename.value.trim())return alert("Date and event name required");data.events.push({date:edate.value,name:ename.value.trim()});save();render("Calendar")}
+function markAtt(){data.attendance.unshift({cl:ac.value,name:an.value,status:ast.value,date:new Date().toLocaleDateString()});save();render("Attendance")}
+function addMark(){data.marks.unshift({cl:mc.value,name:mn.value,sub:msub.value,score:score.value});save();render("Results")}
+function addGallery(e){if(!canManage())return alert("Gallery upload Teacher/Admin only");for(let f of e.target.files){if(f.size>700000){alert("Demo gallery: please choose image under 700KB");continue}let reader=new FileReader();reader.onload=ev=>{data.gallery.unshift({name:f.name,src:ev.target.result});save();render("Gallery")};reader.readAsDataURL(f)}}
+function previewPhoto(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=x=>{profileImage=x.target.result;localStorage.setItem("gsssProfilePhoto",profileImage);let c=document.getElementById("profileCircle");if(c)c.innerHTML=`<img src="${profileImage}" style="width:100%;height:100%;object-fit:cover">`;document.getElementById("avatar").innerHTML=`<img src="${profileImage}" style="width:100%;height:100%;object-fit:cover;border-radius:50%">`};r.readAsDataURL(f)}
+function editName(){let n=prompt("New display name",user);if(n){user=n;document.getElementById("userName").textContent=n;document.getElementById("avatar").textContent=n[0].toUpperCase();render(page)}}
+function forgot(){alert("Demo portal: password reset UI is not connected. School administrator can reset it after backend is installed.")}
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escAttr(s){return esc(s)}
+// subject & lesson browser
+const oldRender=render;
+render=function(p){if(p==="Subjects"){page=p;buildNav();let m=document.getElementById("main");m.innerHTML=title("Class "+cls+" · Subjects")+`<div class="cards">${subjectsByClass(Number(cls)).map(s=>`<div class="card tile" onclick="openSubject('${s}')"><div class="emoji">📘</div><h3>${s}</h3><p class="muted">Lessons, notes, Q&A, quiz, PDFs</p></div>`).join("")}</div>`;return}if(p==="Lesson"){page=p;buildNav();let m=document.getElementById("main");m.innerHTML=title(`${chosenSubject} · Class ${cls} · Lesson ${chosenLesson}`)+`<button class="btn secondary" onclick="openSubject(chosenSubject)">Back to subject</button><div class="card"><h3>Notes</h3><textarea placeholder="Lesson notes (teacher can add notes in connected version)"></textarea></div><div class="card"><h3>Question Answers</h3><textarea placeholder="Question answers"></textarea></div><div class="card"><h3>Chapter quiz</h3><button class="btn" onclick="alert('Quiz practice demo')">Start practice</button></div><div class="card"><h3>Books / PDFs</h3><input placeholder="Paste PDF link"><button class="btn secondary" onclick="alert('Open link in full connected version')">Open book</button></div><div class="card"><h3>Previous 5 years papers</h3><p>Teacher/admin can add links in Resources.</p><button class="btn secondary" onclick="render('Resources')">Go to Resources</button></div>`;return}oldRender(p)}
+function openSubject(s){chosenSubject=s;page="Subject";buildNav();let m=document.getElementById("main");m.innerHTML=title("Class "+cls+" · "+s)+`<div class="cards">${Array.from({length:12},(_,i)=>`<div class="card tile" onclick="chosenLesson=${i+1};render('Lesson')"><h3>📖 Lesson ${i+1}</h3><p class="muted">Notes · Q&A · Quiz · PDF</p></div>`).join("")}</div>`}
+</script></body></html>
+<!-- Complete modern dashboard theme: violet sidebar + clean white workspace -->
+<style>
+:root{--navy:#34215f;--blue:#7057e8;--teal:#26b8a6;--bg:#f5f4fb;--white:#fff;--ink:#25213c;--muted:#8a86a3}
+body{background:#f5f4fb;color:#25213c}
+#portal{background:#f5f4fb;min-height:100vh}
+.topbar{background:#fff;color:#30234f;border-bottom:1px solid #e9e5f4;box-shadow:0 4px 18px #3c2c6508;padding:16px 24px}
+.brand{color:#30234f;font-size:19px;letter-spacing:-.3px}
+.userInfo{color:#4b4266}.avatar{background:#eee9ff;color:#6c50d9}
+.shell{background:#f5f4fb;min-height:calc(100vh - 68px)}
+.side{width:250px;background:linear-gradient(180deg,#352260,#493184 65%,#59409a);border:0;padding:18px 13px;color:#fff;box-shadow:5px 0 24px #34215f10}
+.side button{color:#ded6f5;background:transparent;border:0;border-radius:12px;padding:12px 13px;margin:4px 0;transition:.2s;font-weight:600}
+.side button:hover{background:#ffffff18;color:#fff;transform:translateX(2px)}
+.side button.active{background:linear-gradient(100deg,#8a73f4,#7155df);color:#fff;box-shadow:0 6px 18px #170c3b40}
+main{background:radial-gradient(circle at 95% 0%,#e9e4ff80,transparent 34%);padding:26px 28px}
+.pageTitle h2{color:#30234f;font-size:25px;letter-spacing:-.6px}
+.card,.adminStat,.masterCard{background:#fff!important;color:#28233f!important;border:1px solid #ebe8f4!important;border-radius:18px!important;box-shadow:0 7px 24px #35245e08!important}
+.card{padding:20px}
+.stat,.adminStat .number{color:#7156df!important}
+.adminStat .label,.muted{color:#8984a1!important}
+.adminStat .foot{color:#20a58e!important}
+.masterIcon{background:#f0ecff!important;border:1px solid #e3dcff!important;color:#7255df}
+.actionChips button{background:#f6f4fc!important;color:#554878!important;border:1px solid #e9e4f6!important;border-radius:10px}
+.actionChips button:hover{background:#ece7ff!important;border-color:#d6cbff!important}
+.btn{background:linear-gradient(100deg,#7960eb,#6348d2);box-shadow:0 5px 14px #7156df22;border-radius:11px}
+.btn.secondary{background:#f0edfa;color:#5b4a86;box-shadow:none}
+.btn.success{background:#20a58e}.btn.danger{background:#dc5969}
+input,select,textarea{background:#fff!important;color:#292340!important;border-color:#e4dfef!important;border-radius:11px}
+input::placeholder,textarea::placeholder{color:#a29bb7}
+th{background:#f4f1fc!important;color:#57457f!important}td{color:#403858;border-color:#ece8f4}
+.pill{background:#eeeaff;color:#6a50d7}
+.notice{background:#fff8e8;border-left-color:#e9b44b}
+.calendarGrid .calHead{background:#eeeaff;color:#624cc0}.calCell{border-color:#ebe6f4;border-radius:11px}.calCell.today{border-color:#7156df;background:#f5f2ff}
+.loginPanel{background:linear-gradient(145deg,#f8fbff,#e8f2fb)}
+@media(max-width:760px){.side{width:100%;background:linear-gradient(90deg,#352260,#59409a);padding:9px}.side button{padding:10px 12px}.side button.active{box-shadow:none}main{padding:15px}}
+</style>
